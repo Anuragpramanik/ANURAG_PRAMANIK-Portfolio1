@@ -189,6 +189,84 @@ body {
   75% { transform: translate3d(12%, 36%, 30px) scale(0.98) rotate(270deg); }
   100% { transform: translate3d(8%, 8%, 12px) scale(0.9) rotate(360deg); }
 }
+
+.project-light-slot {
+  display: none;
+  position: relative;
+  min-height: 18rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+.project-light-field {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  pointer-events: none;
+}
+
+.project-light-field::before {
+  content: "";
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.045), rgba(34, 211, 238, 0.025) 34%, transparent 72%);
+  filter: blur(10px);
+}
+
+.project-light-pass {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.project-light-pass-a { animation: project-light-rotation 8s linear infinite; }
+.project-light-pass-b {
+  width: 48%;
+  animation: project-light-rotation 11s linear infinite reverse;
+}
+.project-light-pass-c {
+  width: 72%;
+  animation: project-light-rotation 15s linear infinite;
+}
+
+.project-light-pass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2.4rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.68), rgba(165, 219, 224, 0.24) 34%, transparent 74%);
+  filter: blur(3px);
+  transform: translate(-50%, -50%);
+}
+
+.project-light-pass-b::before {
+  width: 1.8rem;
+  height: 0.9rem;
+  opacity: 0.66;
+}
+
+.project-light-pass-c::before {
+  width: 1.4rem;
+  height: 0.7rem;
+  opacity: 0.42;
+}
+
+@keyframes project-light-rotation {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 768px) {
+  .project-light-slot { display: block; }
+}
+
 .project-border {
   --project-radius: var(--ab-radius, 1.5rem);
   position: relative;
@@ -556,6 +634,10 @@ body {
   .project-border::after,
   .project-orb {
     display: none;
+  }
+
+  .project-light-pass {
+    animation: none;
   }
 }
 .animated-border {
@@ -990,6 +1072,61 @@ body {
   animation: chroma-flash 0.6s ease-out both;
 }
 
+.hero-name-accent {
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #fff 0%,
+    #fff 12%,
+    color-mix(in srgb, #fff 35%, var(--accent)) 38%,
+    var(--accent) 64%,
+    var(--accent) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero-title-shine {
+  animation: hero-title-shine 5s 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-title-shine {
+  0%, 68%, 100% { text-shadow: none; }
+  76% { text-shadow: 0 0 8px rgba(255, 255, 255, 0.42), 0 0 22px rgba(34, 211, 238, 0.52); }
+  84% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.76), 0 0 34px rgba(99, 102, 241, 0.68); }
+  92% { text-shadow: 0 0 6px rgba(255, 255, 255, 0.32), 0 0 16px rgba(34, 211, 238, 0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-shine { animation: none; }
+}
+
+.summary-background-flash {
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 18% 50%, rgba(99, 102, 241, 0.22), transparent 68%),
+    linear-gradient(105deg, rgba(99, 102, 241, 0.12), rgba(34, 211, 238, 0.12) 52%, rgba(236, 72, 153, 0.08));
+  box-shadow: 0 0 36px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.summary-letter-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  color: transparent;
+  pointer-events: none;
+  background-image: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 48%, rgba(34, 211, 238, 0.9) 52%, transparent 59%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
 /* ── Futuristic scrollbar ── */
 ::-webkit-scrollbar {
   width: 6px;
@@ -1006,4 +1143,18 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #818cf8, #34d399);
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+  }
 }

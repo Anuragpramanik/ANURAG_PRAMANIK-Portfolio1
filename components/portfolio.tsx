@@ -14,7 +14,7 @@ import { Path } from "@/components/path";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Ticker } from "@/components/ticker";
-import { ScrollDepth, Assemble4D } from "@/components/reveal";
+import { Assemble4D } from "@/components/reveal";
 import { nav, profile } from "@/lib/data";
 
 function Glow() {
@@ -58,7 +58,7 @@ function FloatingParticles() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -81,7 +81,13 @@ function FloatingParticles() {
     }));
 
     let raf: number;
-    const draw = () => {
+    let lastFrame = 0;
+    const draw = (time: number) => {
+      if (time - lastFrame < 33) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = time;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const isDark = document.documentElement.classList.contains("dark");
       particles.forEach((p) => {
@@ -112,7 +118,7 @@ function FloatingParticles() {
       }
       raf = requestAnimationFrame(draw);
     };
-    draw();
+    raf = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
   }, []);
 
@@ -130,13 +136,14 @@ function AnimatedGrid() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const SIZE = 68;
     let offset = 0;
     let raf: number;
+    let lastFrame = 0;
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
@@ -145,7 +152,12 @@ function AnimatedGrid() {
     resize();
     window.addEventListener("resize", resize);
 
-    const draw = () => {
+    const draw = (time: number) => {
+      if (time - lastFrame < 33) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = time;
       const { width, height } = canvas;
       ctx.clearRect(0, 0, width, height);
 
@@ -211,7 +223,7 @@ function AnimatedGrid() {
       raf = requestAnimationFrame(draw);
     };
 
-    draw();
+    raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);

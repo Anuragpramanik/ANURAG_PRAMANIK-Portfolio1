@@ -143,10 +143,29 @@ export function Projects() {
               <motion.li
                 layout
                 key={project.id}
-                initial={reduce ? false : { opacity: 0, scale: 0.88, y: 40, rotateX: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+                initial={reduce ? false : {
+                  opacity: 0,
+                  x: i % 2 === 0 ? -42 : 42,
+                  y: 34,
+                  z: -48,
+                  scale: 0.9,
+                  rotateX: 10,
+                  rotateY: i % 2 === 0 ? -10 : 10,
+                  rotateZ: i % 2 === 0 ? -1 : 1,
+                }}
+                whileInView={reduce ? undefined : {
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                  z: 0,
+                  scale: 1,
+                  rotateX: 0,
+                  rotateY: 0,
+                  rotateZ: 0,
+                }}
+                viewport={{ once: false, amount: 0.45 }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.88, y: 20, rotateX: -8 }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ type: "spring", stiffness: 280, damping: 26, mass: 0.45, bounce: 0.08, delay: i * 0.04 }}
                 style={{ transformStyle: "preserve-3d" }}
                 className={wide ? "md:col-span-2" : undefined}
               >
@@ -162,6 +181,23 @@ export function Projects() {
               </motion.li>
             );
           })}
+          {filter === "all" && visible.length === projects.length && (
+            <motion.li
+              key="project-light-slot"
+              aria-hidden="true"
+              initial={reduce ? false : { opacity: 0, scale: 0.82, rotateY: -24 }}
+              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+              viewport={{ once: false, amount: 0.35 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="project-light-slot"
+            >
+              <div className="project-light-field">
+                <span className="project-light-pass project-light-pass-a" />
+                <span className="project-light-pass project-light-pass-b" />
+                <span className="project-light-pass project-light-pass-c" />
+              </div>
+            </motion.li>
+          )}
         </AnimatePresence>
       </motion.ul>
 

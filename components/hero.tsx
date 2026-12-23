@@ -12,18 +12,49 @@ const lines = [
   "MERN Stack — MongoDB, Express, React, Node",
   "Prompt engineering & AI, in progress",
 ];
+const portraitImages = ["/img.png", "/img1.png"];
+
+function AnimatedName({ text, delay, reduce, accent = false }: {
+  text: string;
+  delay: number;
+  reduce: boolean | null;
+  accent?: boolean;
+}) {
+  return (
+    <motion.span
+      aria-hidden="true"
+      className={`block ${accent ? "hero-name-accent italic" : ""}`}
+    >
+      {Array.from(text).map((letter, index) => (
+        <motion.span
+          key={`${letter}-${index}`}
+          className="inline-block"
+          initial={reduce ? false : { opacity: 0, y: 28, rotateX: 48, rotateY: -18, scale: 0.72 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
+          transition={{
+            duration: 0.68,
+            delay: delay + index * 0.035,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          style={{ transformStyle: "preserve-3d", transformOrigin: "50% 100%" }}
+        >
+          {letter}
+        </motion.span>
+      ))}
+    </motion.span>
+  );
+}
 
 function Portrait() {
   const [index, setIndex] = useState(0);
   const [flipping, setFlipping] = useState(false);
-  const images = ["/img.png", "/img1.png"];
-  const next = (index + 1) % images.length;
+  const next = (index + 1) % portraitImages.length;
 
   useEffect(() => {
     const id = window.setInterval(() => {
       setFlipping(true);
       window.setTimeout(() => {
-        setIndex((i) => (i + 1) % images.length);
+        setIndex((i) => (i + 1) % portraitImages.length);
         setFlipping(false);
       }, 500);
     }, 3200);
@@ -66,7 +97,7 @@ function Portrait() {
           transition={{ duration: 0.3 }}
           className="absolute inset-0 z-10"
         >
-          <Image src={images[next]} alt={`Portrait ${next + 1}`} fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
+          <Image src={portraitImages[next]} alt={`Portrait ${next + 1}`} fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
         </motion.div>
       </motion.div>
 
@@ -81,30 +112,34 @@ function Portrait() {
         className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-card shadow-[0_30px_80px_-40px_rgba(99,102,241,0.35)]"
         style={{ zIndex: 10 }}
       >
-        <Image src={images[index]} alt={`Portrait ${index + 1}`} fill priority sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
+        <Image src={portraitImages[index]} alt={`Portrait ${index + 1}`} fill priority sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
       </motion.div>
     </div>
   );
 }
 
-function useTypewriter(words: string[], typingSpeed = 60, deletingSpeed = 35, pauseMs = 1800) {
+function useTypewriter(words: string[], typingSpeed = 16, deletingSpeed = 10, pauseMs = 450) {
   const [displayed, setDisplayed] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (!words.length) return;
     const current = words[wordIndex];
     const delay = isDeleting ? deletingSpeed : typingSpeed;
+    const step = 3;
 
     const id = window.setTimeout(() => {
       if (!isDeleting) {
-        setDisplayed(current.slice(0, displayed.length + 1));
-        if (displayed.length + 1 === current.length) {
+        const nextLength = Math.min(displayed.length + step, current.length);
+        setDisplayed(current.slice(0, nextLength));
+        if (nextLength === current.length) {
           window.setTimeout(() => setIsDeleting(true), pauseMs);
         }
       } else {
-        setDisplayed(current.slice(0, displayed.length - 1));
-        if (displayed.length - 1 === 0) {
+        const nextLength = Math.max(0, displayed.length - step);
+        setDisplayed(current.slice(0, nextLength));
+        if (nextLength === 0) {
           setIsDeleting(false);
           setWordIndex((i) => (i + 1) % words.length);
         }
@@ -158,23 +193,62 @@ export function Hero() {
         </motion.p>
 
         <motion.h1
-          initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08, duration: 0.7 }}
-          className="mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
+          aria-label="Anurag Pramanik"
+          initial={reduce ? false : {
+            opacity: 0,
+            x: -150,
+            y: 54,
+            z: -90,
+            rotateY: -28,
+            rotateZ: -7,
+            scale: 0.78,
+          }}
+          whileInView={{ opacity: 1, x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.1, margin: "0px 0px -4% 0px" }}
+          transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
+          style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
+          className="hero-title-shine mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
         >
-          Anurag
-          <span className="block italic text-accent">Pramanik</span>
+          <AnimatedName text="Anurag" delay={0.08} reduce={reduce} />
+          <AnimatedName text="Pramanik" delay={0.28} reduce={reduce} accent />
         </motion.h1>
 
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.16, duration: 0.7 }}
-          className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg"
-        >
-          {profile.summary}
-        </motion.p>
+        <motion.div
+          aria-hidden
+          initial={reduce ? false : { scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ delay: 0.82, duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-4 h-px w-40 origin-left bg-gradient-to-r from-accent via-pine to-transparent sm:w-56"
+          style={{ boxShadow: "0 0 12px var(--glow)" }}
+        />
+
+        <p className="relative isolate mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg">
+          <span className="relative block">
+            {!reduce && (
+              <motion.span
+                aria-hidden="true"
+                className="summary-background-flash"
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: [0, 0.85, 0], scale: [0.94, 1.02, 1] }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.82, ease: "easeOut" }}
+              />
+            )}
+            <span className="relative z-10 block">{profile.summary}</span>
+            {!reduce && (
+              <motion.span
+                aria-hidden="true"
+                className="summary-letter-shine"
+                initial={{ opacity: 0, backgroundPosition: "100% 0%" }}
+                whileInView={{ opacity: [0, 1, 0], backgroundPosition: ["100% 0%", "0% 0%"] }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 1.1, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.2 }}
+              >
+                {profile.summary}
+              </motion.span>
+            )}
+          </span>
+        </p>
       </motion.div>
 
       <motion.div
@@ -188,7 +262,7 @@ export function Hero() {
         <dl className="mt-6 grid grid-cols-3 gap-2 text-center">
           {[
             [profile.tenure, "Building software"],
-            ["6", "Products shipped"],
+            ["6+", "Products shipped"],
             ["Azure", "Certified"],
           ].map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-line bg-card px-2 py-3 glass-card gloss depth-shadow">
@@ -207,7 +281,7 @@ export function Hero() {
         >
           <Button variant="contained" href="#projects" className="futuristic-action">See the work</Button>
           <Button variant="outlined" color="inherit" href="#contact" className="!border-line futuristic-action">Start a conversation</Button>
-          <Button variant="text" color="inherit" href={profile.cv} className="futuristic-action">Download CV</Button>
+          <Button variant="text" color="inherit" href={profile.cv} download="CV_ANURAG.pdf" className="futuristic-action">Download CV</Button>
         </motion.div>
 
       </motion.div>

@@ -87,7 +87,6 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
   const drag = useRef<{ active: boolean; lx: number; ly: number }>({ active: false, lx: 0, ly: 0 });
   const raf  = useRef<number>(0);
   const hoveredRef = useRef<SkillNode | null>(null);
-  const [hovered, setHovered] = useState<SkillNode | null>(null);
   const reduce = useReducedMotion();
 
   const project = useCallback((node: SkillNode, cx: number, cy: number, r: number, fov: number) => {
@@ -257,7 +256,6 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
     }
     const hit = getHit(e);
     hoveredRef.current = hit;
-    setHovered(hit);
     if (canvasRef.current) canvasRef.current.style.cursor = hit ? "pointer" : "grab";
   };
 
@@ -269,7 +267,7 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
         style={{ cursor: "grab" }}
         onMouseDown={(e) => { drag.current = { active: true, lx: e.clientX, ly: e.clientY }; }}
         onMouseUp={() => { drag.current.active = false; }}
-        onMouseLeave={() => { drag.current.active = false; hoveredRef.current = null; setHovered(null); }}
+        onMouseLeave={() => { drag.current.active = false; hoveredRef.current = null; }}
         onMouseMove={onMouseMove}
         onClick={(e) => { const hit = getHit(e); if (hit) onSelect(hit); }}
         onTouchStart={(e) => {

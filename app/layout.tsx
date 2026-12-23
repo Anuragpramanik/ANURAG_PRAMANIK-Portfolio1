@@ -22,12 +22,17 @@ const geistMono = Geist_Mono({
 const themeScript = `(function(){try{var t=localStorage.getItem("ap-theme");var mode=t==="light"||t==="dark"?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.remove("light","dark");document.documentElement.classList.add(mode);document.documentElement.style.colorScheme=mode;}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: "Anurag Pramanik · Software Engineer",
+  metadataBase: new URL("https://anurag-pramanik.vercel.app"),
+  title: "Anurag Pramanik | Software Engineer & AI Engineer",
   description: profile.summary,
   authors: [{ name: profile.name }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Anurag Pramanik · Software Engineer",
+    title: "Anurag Pramanik | Software Engineer & AI Engineer",
     description: profile.summary,
+    url: "https://anurag-pramanik.vercel.app",
     locale: "en_IN",
     type: "website",
   },

@@ -9,7 +9,7 @@ import Snackbar from "@mui/material/Snackbar";
 import Tooltip from "@mui/material/Tooltip";
 import { useState } from "react";
 import { profile } from "@/lib/data";
-import { CardHover, Reveal, SectionHeading } from "@/components/reveal";
+import { Reveal, SectionHeading } from "@/components/reveal";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);

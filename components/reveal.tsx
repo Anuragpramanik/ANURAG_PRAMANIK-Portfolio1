@@ -2,7 +2,7 @@
 
 import {
   motion, useReducedMotion, useMotionValue, useSpring,
-  useTransform, useScroll, AnimatePresence,
+  useTransform, AnimatePresence,
 } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
@@ -29,7 +29,7 @@ export function Reveal({
       style={{ transformStyle: "preserve-3d", ...style }}
       initial={reduce ? false : v.hidden}
       whileInView={v.visible}
-      viewport={{ once: false, margin: "12% 0px 12% 0px" }}
+      viewport={{ once: false, margin: "0px" }}
       transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
@@ -51,6 +51,10 @@ export function CardHover({
   const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-8, 8]),  { stiffness: 280, damping: 28 });
   const glowX   = useTransform(rawX, [-0.5, 0.5], [0, 100]);
   const glowY   = useTransform(rawY, [-0.5, 0.5], [0, 100]);
+  const glowBackground = useTransform(
+    [glowX, glowY],
+    ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.11) 0%, transparent 60%)`
+  );
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduce || !ref.current || (e.pointerType === "touch" && !e.buttons)) return;
@@ -82,10 +86,7 @@ export function CardHover({
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-[inherit] z-10"
           style={{
-            background: useTransform(
-              [glowX, glowY],
-              ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.11) 0%, transparent 60%)`
-            ),
+            background: glowBackground,
           }}
         />
       )}
@@ -141,7 +142,7 @@ export function Assemble4D({
         setShowBeam(false);
         if (beamTimer !== undefined) window.clearTimeout(beamTimer);
       }
-    }, { threshold: 0.01, rootMargin: "0px 0px 18% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px" });
     obs.observe(el);
     return () => {
       obs.disconnect();
@@ -163,9 +164,11 @@ export function Assemble4D({
       });
       return;
     }
-    kids.forEach((kid, i) => {
+    kids.forEach((kid) => {
       kid.classList.remove("assemble-child");
-      void kid.offsetWidth;
+    });
+    void el.offsetWidth;
+    kids.forEach((kid, i) => {
       kid.style.animationDelay = `${i * 0.04}s`;
       kid.classList.add("assemble-child");
     });
@@ -230,10 +233,6 @@ export function Assemble4D({
   }, [triggered, reduce]);
 
   /* scroll-driven depth — gentler on mobile */
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["0 1", "0.55 1"] });
-  const scrollScale   = useTransform(scrollYProgress, [0, 1], [mobile ? 0.94 : 0.88, 1]);
-  const scrollRotateX = useTransform(scrollYProgress, [0, 1], [mobile ? 6 : 12, 0]);
-
   if (reduce) return <div className={className}>{children}</div>;
 
   return (
@@ -243,8 +242,6 @@ export function Assemble4D({
       style={{
         transformStyle: "preserve-3d",
         perspective: "1200px",
-        scale: scrollScale,
-        rotateX: scrollRotateX,
       }}
     >
       {/* burst canvas */}
@@ -260,8 +257,8 @@ export function Assemble4D({
           <motion.div
             aria-hidden
             className="scan-beam pointer-events-none absolute inset-x-0 z-50 h-[2px] rounded-full"
-            initial={{ top: "0%", opacity: 1 }}
-            animate={{ top: "105%", opacity: [1, 1, 0] }}
+            initial={{ y: "0%", opacity: 1 }}
+            animate={{ y: "105%", opacity: [1, 1, 0] }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: "easeInOut" }}
           />
@@ -277,17 +274,15 @@ export function Assemble4D({
           rotateY: -16,
           rotateZ: 4,
           y: 72,
-          filter: `blur(${mobile ? 10 : 18}px) brightness(${mobile ? 1.8 : 2.2})`,
         }}
         animate={triggered ? {
           opacity: 1, scale: 1,
           rotateX: 0, rotateY: 0, rotateZ: 0,
-          y: 0, filter: "blur(0px) brightness(1)",
+          y: 0,
         } : {
           opacity: 0,
           scale: mobile ? 0.88 : 0.74,
           rotateX: 26, rotateY: -16, rotateZ: 4, y: 72,
-          filter: `blur(${mobile ? 10 : 18}px) brightness(${mobile ? 1.8 : 2.2})`,
         }}
         transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
         style={{ transformStyle: "preserve-3d" }}
@@ -303,8 +298,10 @@ export function Assemble4D({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
               style={{
-                background: "linear-gradient(135deg,rgba(99,102,241,0.45) 0%,rgba(34,211,238,0.32) 50%,rgba(236,72,153,0.28) 100%)",
+                background: "linear-gradient(112deg, rgba(255,255,255,0.34) 0%, transparent 18%, rgba(99,102,241,0.28) 42%, rgba(34,211,238,0.34) 56%, transparent 78%), radial-gradient(ellipse at 16% 0%, rgba(255,255,255,0.2), transparent 48%), linear-gradient(135deg, rgba(99,102,241,0.28), rgba(34,211,238,0.22) 52%, rgba(236,72,153,0.18))",
                 mixBlendMode: "screen",
+                border: "1px solid rgba(255,255,255,0.24)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.38), inset 0 -1px 0 rgba(34,211,238,0.2)",
               }}
             />
           )}
