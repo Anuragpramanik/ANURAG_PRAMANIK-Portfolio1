@@ -29,7 +29,7 @@ export function Reveal({
       style={{ transformStyle: "preserve-3d", ...style }}
       initial={reduce ? false : v.hidden}
       whileInView={v.visible}
-      viewport={{ once: false, margin: "0px" }}
+      viewport={{ once: false, margin: "-4% 0px -4% 0px" }}
       transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
@@ -104,17 +104,22 @@ export function CardHover({
    • Child elements stagger in with materialise animation
    ─────────────────────────────────────────────────────────────────────── */
 export function Assemble4D({
-  children, className,
+  children, className, animateChildren = true,
 }: {
-  children: React.ReactNode; className?: string;
+  children: React.ReactNode; className?: string; animateChildren?: boolean;
 }) {
   const ref      = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animateChildrenRef = useRef(animateChildren);
   const reduce   = useReducedMotion();
   const [triggered, setTriggered] = useState(false);
   const [showBeam, setShowBeam]   = useState(false);
   const [mobile, setMobile] = useState(false);
   const wasInView = useRef(false);
+
+  useEffect(() => {
+    animateChildrenRef.current = animateChildren;
+  }, [animateChildren]);
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 767px)");
@@ -142,7 +147,7 @@ export function Assemble4D({
         setShowBeam(false);
         if (beamTimer !== undefined) window.clearTimeout(beamTimer);
       }
-    }, { threshold: 0.01, rootMargin: "0px" });
+    }, { threshold: 0.01, rootMargin: "-4% 0px -4% 0px" });
     obs.observe(el);
     return () => {
       obs.disconnect();
@@ -157,7 +162,7 @@ export function Assemble4D({
     const kids = Array.from(el.querySelectorAll<HTMLElement>(
       ":scope > div > section > *, :scope > div > div > *, :scope > section > *"
     )).slice(0, 14);
-    if (!triggered || reduce) {
+    if (!triggered || reduce || !animateChildrenRef.current) {
       kids.forEach((kid) => {
         kid.classList.remove("assemble-child");
         kid.style.removeProperty("animation-delay");
@@ -336,7 +341,7 @@ export function SplitHeading({
               style={{ display: "inline-block", transformStyle: "preserve-3d" }}
               initial={reduce ? false : { opacity: 0, y: 22, rotateX: 36, scale: 0.82 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-              viewport={{ once: false }}
+              viewport={{ once: false, margin: "-4% 0px -4% 0px" }}
               transition={{
                 duration: 0.38,
                 delay: delay + wi * 0.055 + ci * 0.01,
@@ -366,7 +371,7 @@ export function SectionHeading({
         className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent"
         initial={{ opacity: 0, x: -18 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false }}
+        viewport={{ once: false, margin: "-4% 0px -4% 0px" }}
         transition={{ duration: 0.45, ease: "easeOut" }}
       >
         {index} / {kicker}
@@ -382,7 +387,7 @@ export function SectionHeading({
           className="mt-4 text-base leading-7 text-muted sm:text-lg"
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
+          viewport={{ once: false, margin: "-4% 0px -4% 0px" }}
           transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
         >
           {lede}

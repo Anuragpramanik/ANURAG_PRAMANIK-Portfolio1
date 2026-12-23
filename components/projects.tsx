@@ -163,7 +163,7 @@ export function Projects() {
                   rotateY: 0,
                   rotateZ: 0,
                 }}
-                viewport={{ once: false, amount: 0.45 }}
+                viewport={{ once: false, amount: 0.45, margin: "-4% 0px -4% 0px" }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.88, y: 20, rotateX: -8 }}
                 transition={{ type: "spring", stiffness: 280, damping: 26, mass: 0.45, bounce: 0.08, delay: i * 0.04 }}
                 style={{ transformStyle: "preserve-3d" }}
@@ -187,7 +187,7 @@ export function Projects() {
               aria-hidden="true"
               initial={reduce ? false : { opacity: 0, scale: 0.82, rotateY: -24 }}
               whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-              viewport={{ once: false, amount: 0.35 }}
+              viewport={{ once: false, amount: 0.35, margin: "-4% 0px -4% 0px" }}
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="project-light-slot"
             >

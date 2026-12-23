@@ -118,7 +118,7 @@ function Portrait() {
   );
 }
 
-function useTypewriter(words: string[], typingSpeed = 16, deletingSpeed = 10, pauseMs = 450) {
+function useTypewriter(words: string[], typingSpeed = 18, deletingSpeed = 12, pauseMs = 500) {
   const [displayed, setDisplayed] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -127,7 +127,7 @@ function useTypewriter(words: string[], typingSpeed = 16, deletingSpeed = 10, pa
     if (!words.length) return;
     const current = words[wordIndex];
     const delay = isDeleting ? deletingSpeed : typingSpeed;
-    const step = 3;
+    const step = 2;
 
     const id = window.setTimeout(() => {
       if (!isDeleting) {
@@ -204,7 +204,7 @@ export function Hero() {
             scale: 0.78,
           }}
           whileInView={{ opacity: 1, x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1 }}
-          viewport={{ once: false, amount: 0.1, margin: "0px 0px -4% 0px" }}
+          viewport={{ once: false, amount: 0.1, margin: "-4% 0px -4% 0px" }}
           transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
           style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
           className="hero-title-shine mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
@@ -230,7 +230,7 @@ export function Hero() {
                 className="summary-background-flash"
                 initial={{ opacity: 0, scale: 0.94 }}
                 whileInView={{ opacity: [0, 0.85, 0], scale: [0.94, 1.02, 1] }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2, margin: "-4% 0px -4% 0px" }}
                 transition={{ duration: 0.82, ease: "easeOut" }}
               />
             )}
@@ -241,7 +241,7 @@ export function Hero() {
                 className="summary-letter-shine"
                 initial={{ opacity: 0, backgroundPosition: "100% 0%" }}
                 whileInView={{ opacity: [0, 1, 0], backgroundPosition: ["100% 0%", "0% 0%"] }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2, margin: "-4% 0px -4% 0px" }}
                 transition={{ duration: 1.1, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.2 }}
               >
                 {profile.summary}

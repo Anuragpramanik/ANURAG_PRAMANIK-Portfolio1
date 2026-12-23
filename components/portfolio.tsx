@@ -292,7 +292,7 @@ export function Portfolio() {
       <main>
         <Hero />
         <Ticker />
-        <Assemble4D><About /></Assemble4D>
+        <Assemble4D animateChildren={false}><About /></Assemble4D>
         <Assemble4D><Experience /></Assemble4D>
         <Assemble4D><Projects /></Assemble4D>
         <Assemble4D><Skills /></Assemble4D>

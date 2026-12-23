@@ -395,7 +395,7 @@ export function Skills() {
         <motion.div
           initial={reduce ? false : { opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false }}
+          viewport={{ once: false, margin: "-4% 0px -4% 0px" }}
           transition={{ duration: 0.45 }}
           className="flex w-full items-stretch justify-center gap-px rounded-2xl border border-line glass-card overflow-hidden sm:w-auto"
         >
@@ -420,7 +420,7 @@ export function Skills() {
       <motion.div
         initial={reduce ? false : { opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: false }}
+        viewport={{ once: false, margin: "-4% 0px -4% 0px" }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="relative mt-8 rounded-3xl border border-line glass-card overflow-hidden"
         style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(99,102,241,0.06) 0%, transparent 70%)" }}
