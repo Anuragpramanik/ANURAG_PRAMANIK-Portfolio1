@@ -12,7 +12,7 @@ const lines = [
   "MERN Stack — MongoDB, Express, React, Node",
   "Prompt engineering & AI, in progress",
 ];
-const portraitImages = ["/img.png", "/img1.png"];
+const portraitImages = ["/hero-portrait.webp", "/hero-portrait-alt.webp"];
 
 function AnimatedName({ text, delay, reduce, accent = false }: {
   text: string;
@@ -97,7 +97,7 @@ function Portrait() {
           transition={{ duration: 0.3 }}
           className="absolute inset-0 z-10"
         >
-          <Image src={portraitImages[next]} alt={`Portrait ${next + 1}`} fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
+          <Image src={portraitImages[next]} alt={`Portrait ${next + 1}`} fill sizes="(min-width: 1024px) 24rem, 90vw" unoptimized fetchPriority="low" className="object-cover" />
         </motion.div>
       </motion.div>
 
@@ -112,7 +112,7 @@ function Portrait() {
         className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-card shadow-[0_30px_80px_-40px_rgba(99,102,241,0.35)]"
         style={{ zIndex: 10 }}
       >
-        <Image src={portraitImages[index]} alt={`Portrait ${index + 1}`} fill priority sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
+        <Image src={portraitImages[index]} alt={`Portrait ${index + 1}`} fill preload fetchPriority="high" sizes="(min-width: 1024px) 24rem, 90vw" unoptimized className="object-cover" />
       </motion.div>
     </div>
   );
@@ -281,7 +281,7 @@ export function Hero() {
         >
           <Button variant="contained" href="#projects" className="futuristic-action">See the work</Button>
           <Button variant="outlined" color="inherit" href="#contact" className="!border-line futuristic-action">Start a conversation</Button>
-          <Button variant="text" color="inherit" href={profile.cv} download="CV_ANURAG.pdf" className="futuristic-action">Download CV</Button>
+          <Button variant="text" color="inherit" href={profile.cv} download="CV_ANURAG-PRAMANIK.pdf" className="futuristic-action">Download CV</Button>
         </motion.div>
 
       </motion.div>

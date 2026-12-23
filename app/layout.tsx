@@ -17,6 +17,7 @@ const outfit = Outfit({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  preload: false,
 });
 
 const themeScript = `(function(){try{var t=localStorage.getItem("ap-theme");var mode=t==="light"||t==="dark"?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.remove("light","dark");document.documentElement.classList.add(mode);document.documentElement.style.colorScheme=mode;}catch(e){}})();`;

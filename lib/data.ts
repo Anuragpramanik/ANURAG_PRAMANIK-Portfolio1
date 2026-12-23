@@ -15,7 +15,7 @@ export const profile = {
    * until you add it.
    */
   github: "",
-  cv: "/CV_ANURAG.pdf",
+  cv: "/CV_ANURAG-PRAMANIK.pdf",
   tenure: "2.8+years",
   summary:
     "Software engineer with 2.8 years in full-stack development, specializing in React.js, Angular, TypeScript, NestJS, Node.js, MongoDB, and MySQL. Currently expanding into AI engineering, prompt engineering for development, AI-assisted coding, LLM-powered applications, and intelligent software workflows.",
