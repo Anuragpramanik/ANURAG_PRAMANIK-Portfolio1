@@ -93,6 +93,40 @@ body {
     radial-gradient(ellipse 50% 40% at 20% 80%, rgba(129,140,248,0.08), transparent);
 }
 
+:root.light body {
+  background-image:
+    radial-gradient(ellipse 34% 32% at 0% 0%, rgba(15, 23, 42, 0.19), rgba(15, 23, 42, 0.07) 48%, rgba(255, 255, 255, 0.12) 54%, transparent 100%),
+    radial-gradient(ellipse 34% 32% at 100% 0%, rgba(15, 23, 42, 0.17), rgba(15, 23, 42, 0.06) 48%, rgba(255, 255, 255, 0.12) 54%, transparent 100%),
+    radial-gradient(ellipse 38% 36% at 0% 100%, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.06) 48%, rgba(255, 255, 255, 0.1) 54%, transparent 100%),
+    radial-gradient(ellipse 38% 36% at 100% 100%, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0.07) 48%, rgba(255, 255, 255, 0.1) 54%, transparent 100%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99,102,241,0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(34,211,238,0.08), transparent),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(129,140,248,0.08), transparent);
+  background-attachment: fixed;
+}
+
+.screen-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+}
+
+:root.light .screen-vignette {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 44% 42% at 0% 0%, rgba(15, 23, 42, 0.32), rgba(15, 23, 42, 0.12) 38%, transparent 78%),
+    radial-gradient(ellipse 44% 42% at 100% 0%, rgba(15, 23, 42, 0.29), rgba(15, 23, 42, 0.1) 38%, transparent 78%),
+    radial-gradient(ellipse 48% 45% at 0% 100%, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0.1) 38%, transparent 78%),
+    radial-gradient(ellipse 48% 45% at 100% 100%, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.11) 38%, transparent 78%),
+    radial-gradient(ellipse 24% 22% at 0% 0%, rgba(255, 255, 255, 0.22), transparent 100%),
+    radial-gradient(ellipse 24% 22% at 100% 0%, rgba(255, 255, 255, 0.18), transparent 100%),
+    radial-gradient(ellipse 26% 24% at 0% 100%, rgba(255, 255, 255, 0.16), transparent 100%),
+    radial-gradient(ellipse 26% 24% at 100% 100%, rgba(255, 255, 255, 0.19), transparent 100%);
+  mix-blend-mode: multiply;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--accent-ink);

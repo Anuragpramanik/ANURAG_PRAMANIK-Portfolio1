@@ -18,27 +18,38 @@ import { Assemble4D } from "@/components/reveal";
 import { nav, profile } from "@/lib/data";
 
 function Glow() {
-  const [point, setPoint] = useState({ x: -400, y: -400 });
+  const glowRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<number | null>(null);
+  const pointRef = useRef({ x: -400, y: -400 });
 
   useEffect(() => {
     const media = window.matchMedia("(pointer: fine)");
     if (!media.matches) return;
     const move = (event: PointerEvent) => {
-      setPoint({ x: event.clientX - 180, y: event.clientY - 180 });
+      pointRef.current = { x: event.clientX - 180, y: event.clientY - 180 };
+      if (frameRef.current !== null) return;
+      frameRef.current = requestAnimationFrame(() => {
+        frameRef.current = null;
+        const glow = glowRef.current;
+        if (glow) {
+          glow.style.transform = `translate(${pointRef.current.x}px, ${pointRef.current.y}px)`;
+        }
+      });
     };
     window.addEventListener("pointermove", move);
-    return () => window.removeEventListener("pointermove", move);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+    };
   }, []);
 
   return (
     <>
       <div
+        ref={glowRef}
         aria-hidden
         className="pointer-events-none fixed top-0 left-0 z-0 h-[360px] w-[360px] rounded-full opacity-80"
-        style={{
-          transform: `translate(${point.x}px, ${point.y}px)`,
-          background: "radial-gradient(circle, var(--glow), transparent 68%)",
-        }}
+        style={{ transform: "translate(-400px, -400px)", background: "radial-gradient(circle, var(--glow), transparent 68%)" }}
       />
       <div aria-hidden className="world-orbit">
         <span className="world-orbit__ring world-orbit__ring--a" />
@@ -49,6 +60,8 @@ function Glow() {
       <div aria-hidden className="aurora-orb w-[600px] h-[600px] opacity-20" style={{ top: "-10%", left: "-10%", background: "radial-gradient(circle, rgba(99,102,241,0.6), rgba(34,211,238,0.3), transparent 70%)" }} />
       <div aria-hidden className="aurora-orb w-[500px] h-[500px] opacity-15" style={{ top: "40%", right: "-15%", background: "radial-gradient(circle, rgba(236,72,153,0.4), rgba(129,140,248,0.3), transparent 70%)", animationDelay: "-4s" }} />
       <div aria-hidden className="aurora-orb w-[400px] h-[400px] opacity-10" style={{ bottom: "10%", left: "30%", background: "radial-gradient(circle, rgba(34,211,238,0.5), rgba(99,102,241,0.2), transparent 70%)", animationDelay: "-8s" }} />
+      <div aria-hidden className="screen-vignette" />
+      <AccentParticles />
     </>
   );
 }
@@ -129,6 +142,86 @@ function FloatingParticles() {
       className="pointer-events-none fixed inset-0 -z-10 opacity-60"
     />
   );
+}
+
+function AccentParticles() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const particles = Array.from({ length: 5 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 1.6 || 0.8,
+      vy: (Math.random() - 0.5) * 1.6 || 0.8,
+      radius: 1.2 + Math.random() * 0.6,
+    }));
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    let raf = 0;
+    const draw = () => {
+      if (document.hidden) return;
+      const isDark = document.documentElement.classList.contains("dark");
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles.forEach((particle) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        if (particle.x < particle.radius) {
+          particle.x = particle.radius;
+          particle.vx = Math.abs(particle.vx);
+        } else if (particle.x > window.innerWidth - particle.radius) {
+          particle.x = window.innerWidth - particle.radius;
+          particle.vx = -Math.abs(particle.vx);
+        }
+        if (particle.y < particle.radius) {
+          particle.y = particle.radius;
+          particle.vy = Math.abs(particle.vy);
+        } else if (particle.y > window.innerHeight - particle.radius) {
+          particle.y = window.innerHeight - particle.radius;
+          particle.vy = -Math.abs(particle.vy);
+        }
+
+        const glowRadius = particle.radius * 10;
+        const shadow = ctx.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, glowRadius);
+        shadow.addColorStop(0, isDark ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.2)");
+        shadow.addColorStop(0.35, isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)");
+        shadow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = shadow;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      raf = requestAnimationFrame(draw);
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else draw();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    draw();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-[35]" />;
 }
 
 function AnimatedGrid() {
@@ -246,31 +339,39 @@ export function Portfolio() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      const threshold = window.innerHeight * 0.25;
-      const nodes = nav
+    let frame = 0;
+    let scheduled = false;
+    let nodes: HTMLElement[] = [];
+    const updateNodes = () => {
+      nodes = nav
         .map((item) => document.getElementById(item.id))
         .filter((node): node is HTMLElement => Boolean(node));
-
-      let current = nodes[0]?.id ?? "about";
-      for (const node of nodes) {
-        if (node.getBoundingClientRect().top <= threshold) {
-          current = node.id;
+    };
+    const onScroll = () => {
+      if (scheduled) return;
+      scheduled = true;
+      frame = requestAnimationFrame(() => {
+        scheduled = false;
+        const threshold = window.innerHeight * 0.25;
+        let current = nodes[0]?.id ?? "about";
+        for (const node of nodes) {
+          if (node.getBoundingClientRect().top <= threshold) current = node.id;
         }
-      }
-      setActive(current);
+        setActive((previous) => previous === current ? previous : current);
+        const shouldShowTop = window.scrollY > 700;
+        setShowTop((previous) => previous === shouldShowTop ? previous : shouldShowTop);
+      });
     };
 
+    updateNodes();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 700);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", updateNodes, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateNodes);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (

@@ -102,7 +102,7 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
     node.screenY = cy + y1 * r * scale;
     node.screenZ = z2;
     node.scale   = scale;
-    node.alpha   = Math.max(0.15, (z2 + 1) / 2);
+    node.alpha   = Math.max(0.3, (z2 + 1) / 2);
   }, []);
 
   useEffect(() => {
@@ -117,8 +117,10 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas.parentElement!);
+    let inView = false;
 
     const draw = () => {
+      if (!inView || document.hidden) return;
       const { width: W, height: H } = canvas;
       ctx.clearRect(0, 0, W, H);
       const cx = W / 2, cy = H / 2;
@@ -156,15 +158,15 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
         const rx = Math.sin(angle) * r;
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx, Math.abs(ry * 0.28), rotY.current + (i * Math.PI) / ringCount, 0, Math.PI * 2);
-        ctx.strokeStyle = isDark ? "rgba(99,102,241,0.08)" : "rgba(99,102,241,0.25)";
-        ctx.lineWidth = isDark ? 0.5 : 0.8;
+        ctx.strokeStyle = isDark ? "rgba(129,140,248,0.16)" : "rgba(99,102,241,0.25)";
+        ctx.lineWidth = 0.8;
         ctx.stroke();
       }
       // equator
       ctx.beginPath();
       ctx.ellipse(cx, cy, r, r * 0.28, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = isDark ? "rgba(99,102,241,0.1)" : "rgba(99,102,241,0.3)";
-      ctx.lineWidth = isDark ? 0.5 : 1;
+      ctx.strokeStyle = isDark ? "rgba(129,140,248,0.2)" : "rgba(99,102,241,0.3)";
+      ctx.lineWidth = 1;
       ctx.stroke();
 
       // draw nodes
@@ -173,7 +175,7 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
         const isHov = hoveredRef.current === n;
         const fontSize = Math.round((isHov ? 13 : 11) * n.scale);
         ctx.font = `${isHov ? "700" : "500"} ${fontSize}px ui-monospace, monospace`;
-        ctx.globalAlpha = isHov ? 1 : isDark ? n.alpha * 0.85 : Math.max(0.45, n.alpha);
+        ctx.globalAlpha = isHov ? 1 : isDark ? n.alpha * 0.95 : Math.max(0.45, n.alpha);
 
         if (isHov) {
           // glow pill
@@ -221,8 +223,19 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
       raf.current = requestAnimationFrame(draw);
     };
 
-    if (!reduce) draw();
-    else {
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !reduce && !document.hidden) draw();
+      else cancelAnimationFrame(raf.current);
+    }, { threshold: 0 });
+    visibility.observe(canvas);
+    const onVisibilityChange = () => {
+      if (document.hidden) cancelAnimationFrame(raf.current);
+      else if (inView && !reduce) draw();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    if (reduce) {
       // static render once
       nodesRef.current.forEach((n) => {
         const cx = canvas.width / 2, cy = canvas.height / 2;
@@ -230,7 +243,12 @@ function SkillSphere({ onSelect }: { onSelect: (node: SkillNode) => void }) {
       });
     }
 
-    return () => { cancelAnimationFrame(raf.current); ro.disconnect(); };
+    return () => {
+      cancelAnimationFrame(raf.current);
+      ro.disconnect();
+      visibility.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [project, reduce]);
 
   // mouse interaction

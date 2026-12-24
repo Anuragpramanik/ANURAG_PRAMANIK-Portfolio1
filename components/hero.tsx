@@ -29,7 +29,7 @@ function AnimatedName({ text, delay, reduce, accent = false }: {
         <motion.span
           key={`${letter}-${index}`}
           className="inline-block"
-          initial={reduce ? false : { opacity: 0, y: 28, rotateX: 48, rotateY: -18, scale: 0.72 }}
+          initial={reduce ? false : { opacity: 1, y: 28, rotateX: 48, rotateY: -18, scale: 0.72 }}
           animate={{ opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
           transition={{
             duration: 0.68,
@@ -194,16 +194,11 @@ export function Hero() {
 
         <motion.h1
           aria-label="Anurag Pramanik"
-          initial={reduce ? false : {
-            opacity: 0,
-            x: -150,
-            y: 54,
-            z: -90,
-            rotateY: -28,
-            rotateZ: -7,
-            scale: 0.78,
+          initial={false}
+          whileInView={{
+            opacity: 1,
+            x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1,
           }}
-          whileInView={{ opacity: 1, x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.1, margin: "-4% 0px -4% 0px" }}
           transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
           style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
