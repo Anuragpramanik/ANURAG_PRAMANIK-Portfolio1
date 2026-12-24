@@ -1306,17 +1306,25 @@ body {
   height: 100%;
   min-height: 44rem;
   overflow: visible;
-  filter: drop-shadow(0 30px 44px rgba(26, 31, 70, 0.22)) drop-shadow(8px 10px 0 rgba(99, 102, 241, 0.06));
-  opacity: 0.78;
+  filter: saturate(0.52) drop-shadow(0 18px 26px rgba(8, 10, 24, 0.12)) drop-shadow(4px 5px 0 rgba(99, 102, 241, 0.02));
+  opacity: 0.16;
   pointer-events: none;
   transform: perspective(900px) rotateY(-10deg) rotateZ(-7deg) rotateX(3deg);
   transform-origin: 30% 50%;
   animation: hero-glass-drift 9s ease-in-out infinite;
 }
 
+.hero-glass-parallelogram {
+  opacity: 0.26;
+}
+
 :root.light .hero-glass-triangle {
-  filter: drop-shadow(0 30px 44px rgba(43, 50, 91, 0.16)) drop-shadow(8px 10px 0 rgba(99, 102, 241, 0.07));
+  filter: saturate(1) drop-shadow(0 30px 44px rgba(43, 50, 91, 0.16)) drop-shadow(8px 10px 0 rgba(99, 102, 241, 0.07));
   opacity: 0.64;
+}
+
+:root.light .hero-glass-parallelogram {
+  opacity: 0.82;
 }
 
 @keyframes hero-glass-drift {

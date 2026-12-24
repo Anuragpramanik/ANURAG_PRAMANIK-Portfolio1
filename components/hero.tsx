@@ -186,17 +186,19 @@ export function Hero() {
             <stop stopColor="white" stopOpacity=".2" /><stop offset=".48" stopColor="#818cf8" stopOpacity=".09" /><stop offset="1" stopColor="#22d3ee" stopOpacity=".12" />
           </linearGradient>
           <linearGradient id="hero-glass-edge" x1="84" y1="42" x2="370" y2="292" gradientUnits="userSpaceOnUse">
-            <stop stopColor="white" stopOpacity=".72" /><stop offset=".55" stopColor="#a5b4fc" stopOpacity=".28" /><stop offset="1" stopColor="#67e8f9" stopOpacity=".5" />
+            <stop stopColor="white" stopOpacity=".24" /><stop offset=".55" stopColor="#a5b4fc" stopOpacity=".1" /><stop offset="1" stopColor="#67e8f9" stopOpacity=".18" />
           </linearGradient>
-          <linearGradient id="hero-glass-parallelogram" x1="34" y1="58" x2="390" y2="282" gradientUnits="userSpaceOnUse">
+          <linearGradient id="hero-glass-parallelogram-fill" x1="34" y1="58" x2="390" y2="282" gradientUnits="userSpaceOnUse">
             <stop stopColor="#67e8f9" stopOpacity=".12" /><stop offset=".52" stopColor="#818cf8" stopOpacity=".08" /><stop offset="1" stopColor="white" stopOpacity=".16" />
           </linearGradient>
         </defs>
-        <path d="M70 54Q73 43 87 43H402Q417 43 412 57L338 274Q334 286 320 286H26Q12 286 17 272L70 54Z" transform="translate(-24 22)" fill="url(#hero-glass-parallelogram)" stroke="#a5f3fc" strokeOpacity=".34" strokeWidth="1.5" />
-        <path d="M78 61H392L326 267H29" transform="translate(-24 22)" stroke="white" strokeOpacity=".24" strokeWidth="1" />
-        <path d="M214 28Q232 17 246 38L389 267Q402 288 378 299Q373 302 365 302H75Q48 302 62 278L214 28Z" transform="translate(15 14)" fill="#6366f1" fillOpacity=".1" stroke="#a5b4fc" strokeOpacity=".28" strokeWidth="2" />
+        <g className="hero-glass-parallelogram">
+          <path d="M70 54Q73 43 87 43H402Q417 43 412 57L338 274Q334 286 320 286H26Q12 286 17 272L70 54Z" transform="translate(-24 22)" fill="url(#hero-glass-parallelogram-fill)" stroke="#a5f3fc" strokeOpacity=".34" strokeWidth="1.5" />
+          <path d="M78 61H392L326 267H29" transform="translate(-24 22)" stroke="white" strokeOpacity=".24" strokeWidth="1" />
+        </g>
+        <path d="M214 28Q232 17 246 38L389 267Q402 288 378 299Q373 302 365 302H75Q48 302 62 278L214 28Z" transform="translate(15 14)" fill="#6366f1" fillOpacity=".1" stroke="#a5b4fc" strokeOpacity=".1" strokeWidth="2" />
         <path d="M214 28Q232 17 246 38L389 267Q402 288 378 299Q373 302 365 302H75Q48 302 62 278L214 28Z" fill="url(#hero-glass-fill)" stroke="url(#hero-glass-edge)" strokeWidth="1.5" />
-        <path d="M219 47L375 277Q381 286 369 288H91M230 35L235 286L74 286M235 286L375 277" stroke="white" strokeOpacity=".24" strokeWidth="1" />
+        <path d="M219 47L375 277Q381 286 369 288H91" stroke="white" strokeOpacity=".24" strokeWidth="1" />
       </svg>
       <motion.div className="relative z-10 order-2 lg:order-none lg:col-start-1 lg:row-start-1" style={reduce ? undefined : { y: heroY1, scale: heroScale, opacity: heroOpacity }}>
         <motion.p
