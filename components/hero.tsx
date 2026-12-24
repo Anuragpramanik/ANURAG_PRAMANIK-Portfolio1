@@ -101,6 +101,8 @@ function Portrait() {
         </motion.div>
       </motion.div>
 
+      <div aria-hidden className="portrait-glass" />
+
       {/* Top card — slides away to the side */}
       <motion.div
         animate={
@@ -178,11 +180,29 @@ export function Hero() {
           />
         </>
       )}
-      <motion.div className="order-2 lg:order-none lg:col-start-1 lg:row-start-1" style={reduce ? undefined : { y: heroY1, scale: heroScale, opacity: heroOpacity }}>
+      <svg aria-hidden="true" className="hero-glass-triangle" viewBox="0 0 440 340" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="hero-glass-fill" x1="74" y1="40" x2="360" y2="304" gradientUnits="userSpaceOnUse">
+            <stop stopColor="white" stopOpacity=".2" /><stop offset=".48" stopColor="#818cf8" stopOpacity=".09" /><stop offset="1" stopColor="#22d3ee" stopOpacity=".12" />
+          </linearGradient>
+          <linearGradient id="hero-glass-edge" x1="84" y1="42" x2="370" y2="292" gradientUnits="userSpaceOnUse">
+            <stop stopColor="white" stopOpacity=".72" /><stop offset=".55" stopColor="#a5b4fc" stopOpacity=".28" /><stop offset="1" stopColor="#67e8f9" stopOpacity=".5" />
+          </linearGradient>
+          <linearGradient id="hero-glass-parallelogram" x1="34" y1="58" x2="390" y2="282" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#67e8f9" stopOpacity=".12" /><stop offset=".52" stopColor="#818cf8" stopOpacity=".08" /><stop offset="1" stopColor="white" stopOpacity=".16" />
+          </linearGradient>
+        </defs>
+        <path d="M70 54Q73 43 87 43H402Q417 43 412 57L338 274Q334 286 320 286H26Q12 286 17 272L70 54Z" transform="translate(-24 22)" fill="url(#hero-glass-parallelogram)" stroke="#a5f3fc" strokeOpacity=".34" strokeWidth="1.5" />
+        <path d="M78 61H392L326 267H29" transform="translate(-24 22)" stroke="white" strokeOpacity=".24" strokeWidth="1" />
+        <path d="M214 28Q232 17 246 38L389 267Q402 288 378 299Q373 302 365 302H75Q48 302 62 278L214 28Z" transform="translate(15 14)" fill="#6366f1" fillOpacity=".1" stroke="#a5b4fc" strokeOpacity=".28" strokeWidth="2" />
+        <path d="M214 28Q232 17 246 38L389 267Q402 288 378 299Q373 302 365 302H75Q48 302 62 278L214 28Z" fill="url(#hero-glass-fill)" stroke="url(#hero-glass-edge)" strokeWidth="1.5" />
+        <path d="M219 47L375 277Q381 286 369 288H91M230 35L235 286L74 286M235 286L375 277" stroke="white" strokeOpacity=".24" strokeWidth="1" />
+      </svg>
+      <motion.div className="relative z-10 order-2 lg:order-none lg:col-start-1 lg:row-start-1" style={reduce ? undefined : { y: heroY1, scale: heroScale, opacity: heroOpacity }}>
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+          className="relative z-10 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
         >
           <span className="relative flex h-2 w-2">
             <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-pine" />
@@ -194,7 +214,7 @@ export function Hero() {
 
         <motion.h1
           aria-label="Anurag Pramanik"
-          initial={false}
+          initial={reduce ? false : { opacity: 0, x: -180, y: 28, z: 0, rotateY: -12, rotateZ: -5, scale: 0.88 }}
           whileInView={{
             opacity: 1,
             x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1,
@@ -202,7 +222,7 @@ export function Hero() {
           viewport={{ once: false, amount: 0.1, margin: "-4% 0px -4% 0px" }}
           transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
           style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
-          className="hero-title-shine mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
+          className="hero-title-shine relative z-10 mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
         >
           <AnimatedName text="Anurag" delay={0.08} reduce={reduce} />
           <AnimatedName text="Pramanik" delay={0.28} reduce={reduce} accent />
@@ -217,7 +237,7 @@ export function Hero() {
           style={{ boxShadow: "0 0 12px var(--glow)" }}
         />
 
-        <p className="relative isolate mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg">
+        <p className="relative z-10 isolate mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg">
           <span className="relative block">
             {!reduce && (
               <motion.span
@@ -247,7 +267,7 @@ export function Hero() {
       </motion.div>
 
       <motion.div
-        className="order-first lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        className="relative z-10 order-first lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1"
         style={reduce ? undefined : { y: heroY2 }}
         initial={reduce ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -267,7 +287,7 @@ export function Hero() {
           ))}
         </dl>
       </motion.div>
-      <motion.div className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
+      <motion.div className="relative z-10 order-3 lg:order-none lg:col-start-1 lg:row-start-2">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}

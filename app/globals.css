@@ -880,6 +880,45 @@ body {
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
+.portrait-glass {
+  position: absolute;
+  inset: -14px -28px -10px 22px;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 2.2rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(129,140,248,0.12) 48%, rgba(34,211,238,0.08));
+  box-shadow: 0 28px 64px rgba(26, 31, 70, 0.24), 8px 10px 0 -5px rgba(129,140,248,0.12), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  transform: rotate(7deg) translateZ(-28px) scale(0.98);
+  pointer-events: none;
+}
+
+.portrait-glass::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(118deg, transparent 18%, rgba(255,255,255,0.42) 38%, transparent 54%);
+}
+
+.portrait-glass::after {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  width: 34%;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), transparent);
+  box-shadow: 0 0 18px rgba(165, 180, 252, 0.45);
+}
+
+:root.light .portrait-glass {
+  border-color: rgba(99, 102, 241, 0.2);
+  background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(199,210,254,0.38) 48%, rgba(165,243,252,0.22));
+  box-shadow: 0 28px 64px rgba(43, 50, 91, 0.18), 8px 10px 0 -5px rgba(99,102,241,0.1), inset 0 1px 0 rgba(255,255,255,0.88), inset 0 -1px 0 rgba(99,102,241,0.08);
+}
+
 .glass-card:hover {
   box-shadow:
     0 20px 60px rgba(0,0,0,0.4),
@@ -1258,6 +1297,37 @@ body {
   animation: chroma-flash 0.6s ease-out both;
 }
 
+.hero-glass-triangle {
+  position: absolute;
+  top: 2%;
+  left: -5%;
+  z-index: 0;
+  width: 110%;
+  height: 100%;
+  min-height: 44rem;
+  overflow: visible;
+  filter: drop-shadow(0 30px 44px rgba(26, 31, 70, 0.22)) drop-shadow(8px 10px 0 rgba(99, 102, 241, 0.06));
+  opacity: 0.78;
+  pointer-events: none;
+  transform: perspective(900px) rotateY(-10deg) rotateZ(-7deg) rotateX(3deg);
+  transform-origin: 30% 50%;
+  animation: hero-glass-drift 9s ease-in-out infinite;
+}
+
+:root.light .hero-glass-triangle {
+  filter: drop-shadow(0 30px 44px rgba(43, 50, 91, 0.16)) drop-shadow(8px 10px 0 rgba(99, 102, 241, 0.07));
+  opacity: 0.64;
+}
+
+@keyframes hero-glass-drift {
+  0%, 100% { transform: perspective(900px) rotateY(-10deg) rotateZ(-7deg) rotateX(3deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(-6deg) rotateZ(-5deg) rotateX(5deg) translate3d(5px, -6px, 12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass-triangle { animation: none; }
+}
+
 .hero-name-accent {
   color: transparent;
   background-image: linear-gradient(
@@ -1277,9 +1347,9 @@ body {
     180deg,
     #111 0%,
     #111 12%,
-    color-mix(in srgb, #111 35%, var(--accent)) 38%,
-    var(--accent) 64%,
-    var(--accent) 100%
+    color-mix(in srgb, #111 50%, var(--accent)) 38%,
+    #4f46b8 64%,
+    #4f46b8 100%
   );
 }
 
