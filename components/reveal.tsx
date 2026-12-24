@@ -11,6 +11,8 @@ const variants = {
   zoomIn:    { hidden: { opacity: 0, scale: 0.84 },         visible: { opacity: 1, scale: 1 }        },
   fadeLeft:  { hidden: { opacity: 0, x: -48, scale: 0.95 }, visible: { opacity: 1, x: 0, scale: 1 } },
   fadeRight: { hidden: { opacity: 0, x: 48,  scale: 0.95 }, visible: { opacity: 1, x: 0, scale: 1 } },
+  cornerLeft:  { hidden: { opacity: 0, x: -72, y: 42, rotate: -3, scale: 0.94 }, visible: { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } },
+  cornerRight: { hidden: { opacity: 0, x: 112, y: 56, rotate: 4, scale: 0.92 }, visible: { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } },
   flipUp:    { hidden: { opacity: 0, y: 48, scale: 0.92 },  visible: { opacity: 1, y: 0, scale: 1 } },
 };
 

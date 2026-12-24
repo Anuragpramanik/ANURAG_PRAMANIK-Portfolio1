@@ -14,7 +14,7 @@ export function Path() {
 
       <div className="mt-10 grid gap-4 lg:grid-cols-2">
         <div className="animated-border rounded-[1.6rem]" style={{ "--ab-radius": "1.6rem" } as React.CSSProperties}>
-          <Reveal variant="fadeLeft" className="rounded-[1.6rem] border border-line bg-card p-6 glass-card gloss">
+          <Reveal variant="cornerRight" className="rounded-[1.6rem] border border-line bg-card p-6 glass-card gloss">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
               Education
             </h3>
@@ -45,7 +45,7 @@ export function Path() {
           {certifications.map((item, i) => (
             <CardHover key={item.name}>
               <div className="animated-border rounded-[1.6rem]" style={{ "--ab-radius": "1.6rem" } as React.CSSProperties}>
-                <Reveal delay={i * 0.1} variant="fadeRight">
+                <Reveal delay={i * 0.12} variant="cornerRight">
                   <article className="rounded-[1.6rem] border border-line bg-card p-6 glass-card gloss">
                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-pine">
                       {item.issuer}
@@ -57,7 +57,7 @@ export function Path() {
               </div>
             </CardHover>
           ))}
-          <Reveal variant="fadeUp" delay={certifications.length * 0.1}>
+          <Reveal variant="cornerRight" delay={certifications.length * 0.12}>
             <article className="rounded-[1.6rem] border border-line bg-paper p-6 glass-card gloss">
               {extra.map((item) => (
                 <p key={item} className="text-sm leading-6 text-muted">

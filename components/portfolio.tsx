@@ -96,6 +96,7 @@ function FloatingParticles() {
     let raf: number;
     let lastFrame = 0;
     const draw = (time: number) => {
+      if (document.hidden) return;
       if (time - lastFrame < 33) {
         raf = requestAnimationFrame(draw);
         return;
@@ -131,8 +132,17 @@ function FloatingParticles() {
       }
       raf = requestAnimationFrame(draw);
     };
+    const onVisibilityChange = () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(draw);
+    };
     raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("resize", resize);
+    };
   }, []);
 
   return (
@@ -173,8 +183,14 @@ function AccentParticles() {
     window.addEventListener("resize", resize, { passive: true });
 
     let raf = 0;
-    const draw = () => {
+    let lastFrame = 0;
+    const draw = (time: number) => {
       if (document.hidden) return;
+      if (time - lastFrame < 33) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = time;
       const isDark = document.documentElement.classList.contains("dark");
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       particles.forEach((particle) => {
@@ -209,10 +225,10 @@ function AccentParticles() {
     };
     const onVisibilityChange = () => {
       if (document.hidden) cancelAnimationFrame(raf);
-      else draw();
+      else raf = requestAnimationFrame(draw);
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
-    draw();
+    raf = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -246,6 +262,7 @@ function AnimatedGrid() {
     window.addEventListener("resize", resize);
 
     const draw = (time: number) => {
+      if (document.hidden) return;
       if (time - lastFrame < 33) {
         raf = requestAnimationFrame(draw);
         return;
@@ -316,9 +333,15 @@ function AnimatedGrid() {
       raf = requestAnimationFrame(draw);
     };
 
+    const onVisibilityChange = () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(draw);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", resize);
     };
   }, []);
