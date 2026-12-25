@@ -101,8 +101,6 @@ function Portrait() {
         </motion.div>
       </motion.div>
 
-      <div aria-hidden className="portrait-glass" />
-
       {/* Top card — slides away to the side */}
       <motion.div
         animate={
