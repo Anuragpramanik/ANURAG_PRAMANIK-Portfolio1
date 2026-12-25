@@ -176,14 +176,38 @@ function HeroTagline() {
   );
 }
 
-export function Hero() {
-  const reduce = useReducedMotion();
+function HeroName({ reduce }: { reduce: boolean | null }) {
   const nameRef = useRef<HTMLDivElement>(null);
   const nameInView = useInView(nameRef, {
     once: false,
     amount: 0.1,
     margin: "-4% 0px -4% 0px",
   });
+
+  return (
+    <div ref={nameRef}>
+      <motion.h1
+        aria-label="Anurag Pramanik"
+        initial={reduce ? false : { opacity: 0, x: "-100vw", y: 64, z: 0, rotateY: -18, rotateZ: -9, scale: 0.86 }}
+        animate={reduce || nameInView ? {
+          opacity: 1,
+          x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1,
+        } : {
+          opacity: 0, x: "-100vw", y: 64, z: 0, rotateY: -18, rotateZ: -9, scale: 0.86,
+        }}
+        transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
+        style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
+        className="hero-title-shine relative z-10 mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
+      >
+        <AnimatedName text="Anurag" delay={0.08} reduce={reduce} />
+        <AnimatedName text="Pramanik" delay={0.28} reduce={reduce} accent />
+      </motion.h1>
+    </div>
+  );
+}
+
+export function Hero() {
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const heroY1      = useTransform(scrollYProgress, [0, 0.4], [0, -80]);
   const heroY2      = useTransform(scrollYProgress, [0, 0.4], [0, -140]);
@@ -230,24 +254,7 @@ export function Hero() {
       <motion.div className="relative z-10 order-2 lg:order-none lg:col-start-1 lg:row-start-1" style={reduce ? undefined : { y: heroY1, scale: heroScale, opacity: heroOpacity }}>
         <HeroTagline />
 
-        <div ref={nameRef}>
-          <motion.h1
-            aria-label="Anurag Pramanik"
-            initial={reduce ? false : { opacity: 0, x: "-100vw", y: 64, z: 0, rotateY: -18, rotateZ: -9, scale: 0.86 }}
-            animate={reduce || nameInView ? {
-              opacity: 1,
-              x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1,
-            } : {
-              opacity: 0, x: "-100vw", y: 64, z: 0, rotateY: -18, rotateZ: -9, scale: 0.86,
-            }}
-            transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
-            style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
-            className="hero-title-shine relative z-10 mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
-          >
-            <AnimatedName text="Anurag" delay={0.08} reduce={reduce} />
-            <AnimatedName text="Pramanik" delay={0.28} reduce={reduce} accent />
-          </motion.h1>
-        </div>
+        <HeroName reduce={reduce} />
 
         <motion.div
           aria-hidden
