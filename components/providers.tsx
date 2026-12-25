@@ -23,9 +23,7 @@ const STORAGE_KEY = "ap-theme";
 function readMode(): ThemeMode {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return "dark";
 }
 
 function applyMode(mode: ThemeMode) {
@@ -46,25 +44,12 @@ const useIsoLayout =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<ThemeMode>("light");
+  const [mode, setMode] = useState<ThemeMode>("dark");
 
   useIsoLayout(() => {
     const next = readMode();
     setMode(next);
     applyMode(next);
-  }, []);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        const next = readMode();
-        setMode(next);
-        applyMode(next);
-      }
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
   }, []);
 
   const theme = useMemo(() => createAppTheme(mode), [mode]);

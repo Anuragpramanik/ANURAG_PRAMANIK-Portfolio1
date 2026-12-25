@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const themeScript = `(function(){try{var t=localStorage.getItem("ap-theme");var mode=t==="light"||t==="dark"?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.remove("light","dark");document.documentElement.classList.add(mode);document.documentElement.style.colorScheme=mode;}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("ap-theme");var mode=t==="light"||t==="dark"?t:"dark";document.documentElement.classList.remove("light","dark");document.documentElement.classList.add(mode);document.documentElement.style.colorScheme=mode;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anurag-pramanik.vercel.app"),
