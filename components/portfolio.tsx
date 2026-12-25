@@ -406,12 +406,6 @@ export function Portfolio() {
         style={{ scaleX }}
         className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-accent"
       />
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
-      >
-        Skip to content
-      </a>
       <SiteHeader active={active} />
       <main>
         <Hero />
