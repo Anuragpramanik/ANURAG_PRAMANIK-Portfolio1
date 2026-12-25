@@ -162,14 +162,16 @@ function HeroTagline() {
     <motion.p
       initial={reduce ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative z-10 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+      className="relative z-10 inline-flex min-h-12 w-fit max-w-full items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted md:min-h-8"
     >
       <span className="relative flex h-2 w-2">
         <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-pine" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-pine" />
       </span>
-      {reduce ? lines[0] : typed}
-      <span className="ml-0.5 inline-block w-[2px] h-[0.75em] bg-pine align-middle animate-pulse" />
+      <span className="min-w-0">
+        {reduce ? lines[0] : typed}
+        <span className="ml-0.5 inline-block h-[0.75em] w-[2px] bg-pine align-middle animate-pulse" />
+      </span>
     </motion.p>
   );
 }
