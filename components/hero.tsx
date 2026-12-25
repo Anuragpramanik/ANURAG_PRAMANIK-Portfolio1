@@ -120,7 +120,7 @@ function Portrait() {
   );
 }
 
-function useTypewriter(words: string[], typingSpeed = 18, deletingSpeed = 12, pauseMs = 500) {
+function useTypewriter(words: string[], typingSpeed = 45, deletingSpeed = 30, pauseMs = 500) {
   const [displayed, setDisplayed] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -156,9 +156,28 @@ function useTypewriter(words: string[], typingSpeed = 18, deletingSpeed = 12, pa
   return displayed;
 }
 
-export function Hero() {
+function HeroTagline() {
   const reduce = useReducedMotion();
   const typed = useTypewriter(reduce ? [] : lines);
+
+  return (
+    <motion.p
+      initial={reduce ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="relative z-10 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+    >
+      <span className="relative flex h-2 w-2">
+        <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-pine" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-pine" />
+      </span>
+      {reduce ? lines[0] : typed}
+      <span className="ml-0.5 inline-block w-[2px] h-[0.75em] bg-pine align-middle animate-pulse" />
+    </motion.p>
+  );
+}
+
+export function Hero() {
+  const reduce = useReducedMotion();
   const nameRef = useRef<HTMLDivElement>(null);
   const nameInView = useInView(nameRef, {
     once: false,
@@ -209,18 +228,7 @@ export function Hero() {
         <path d="M219 47L375 277Q381 286 369 288H91" stroke="white" strokeOpacity=".24" strokeWidth="1" />
       </svg>
       <motion.div className="relative z-10 order-2 lg:order-none lg:col-start-1 lg:row-start-1" style={reduce ? undefined : { y: heroY1, scale: heroScale, opacity: heroOpacity }}>
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative z-10 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-pine" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-pine" />
-          </span>
-          {reduce ? lines[0] : typed}
-          <span className="ml-0.5 inline-block w-[2px] h-[0.75em] bg-pine align-middle animate-pulse" />
-        </motion.p>
+        <HeroTagline />
 
         <div ref={nameRef}>
           <motion.h1
