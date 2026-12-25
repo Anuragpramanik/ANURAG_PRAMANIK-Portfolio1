@@ -2,8 +2,8 @@
 
 import Button from "@mui/material/Button";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/data";
 
 const lines = [
@@ -128,16 +128,18 @@ function useTypewriter(words: string[], typingSpeed = 18, deletingSpeed = 12, pa
   useEffect(() => {
     if (!words.length) return;
     const current = words[wordIndex];
-    const delay = isDeleting ? deletingSpeed : typingSpeed;
+    const atWordEnd = !isDeleting && displayed.length === current.length;
+    const delay = atWordEnd ? pauseMs : isDeleting ? deletingSpeed : typingSpeed;
     const step = 2;
 
     const id = window.setTimeout(() => {
       if (!isDeleting) {
+        if (atWordEnd) {
+          setIsDeleting(true);
+          return;
+        }
         const nextLength = Math.min(displayed.length + step, current.length);
         setDisplayed(current.slice(0, nextLength));
-        if (nextLength === current.length) {
-          window.setTimeout(() => setIsDeleting(true), pauseMs);
-        }
       } else {
         const nextLength = Math.max(0, displayed.length - step);
         setDisplayed(current.slice(0, nextLength));
@@ -157,6 +159,12 @@ function useTypewriter(words: string[], typingSpeed = 18, deletingSpeed = 12, pa
 export function Hero() {
   const reduce = useReducedMotion();
   const typed = useTypewriter(reduce ? [] : lines);
+  const nameRef = useRef<HTMLDivElement>(null);
+  const nameInView = useInView(nameRef, {
+    once: false,
+    amount: 0.1,
+    margin: "-4% 0px -4% 0px",
+  });
   const { scrollYProgress } = useScroll();
   const heroY1      = useTransform(scrollYProgress, [0, 0.4], [0, -80]);
   const heroY2      = useTransform(scrollYProgress, [0, 0.4], [0, -140]);
@@ -214,21 +222,24 @@ export function Hero() {
           <span className="ml-0.5 inline-block w-[2px] h-[0.75em] bg-pine align-middle animate-pulse" />
         </motion.p>
 
-        <motion.h1
-          aria-label="Anurag Pramanik"
-          initial={reduce ? false : { opacity: 0, x: -180, y: 28, z: 0, rotateY: -12, rotateZ: -5, scale: 0.88 }}
-          whileInView={{
-            opacity: 1,
-            x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1,
-          }}
-          viewport={{ once: false, amount: 0.1, margin: "-4% 0px -4% 0px" }}
-          transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
-          style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
-          className="hero-title-shine relative z-10 mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
-        >
-          <AnimatedName text="Anurag" delay={0.08} reduce={reduce} />
-          <AnimatedName text="Pramanik" delay={0.28} reduce={reduce} accent />
-        </motion.h1>
+        <div ref={nameRef}>
+          <motion.h1
+            aria-label="Anurag Pramanik"
+            initial={reduce ? false : { opacity: 0, x: "-100vw", y: 64, z: 0, rotateY: -18, rotateZ: -9, scale: 0.86 }}
+            animate={reduce || nameInView ? {
+              opacity: 1,
+              x: 0, y: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1,
+            } : {
+              opacity: 0, x: "-100vw", y: 64, z: 0, rotateY: -18, rotateZ: -9, scale: 0.86,
+            }}
+            transition={{ type: "spring", stiffness: 125, damping: 14, mass: 0.85, bounce: 0.48 }}
+            style={{ transformStyle: "preserve-3d", transformOrigin: "left bottom" }}
+            className="hero-title-shine relative z-10 mt-6 font-display text-[clamp(3.4rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.03em] text-ink"
+          >
+            <AnimatedName text="Anurag" delay={0.08} reduce={reduce} />
+            <AnimatedName text="Pramanik" delay={0.28} reduce={reduce} accent />
+          </motion.h1>
+        </div>
 
         <motion.div
           aria-hidden
